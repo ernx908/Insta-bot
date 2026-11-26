@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+instagrapi
+jinja2
+python-multipart
+requests
