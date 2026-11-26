@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insta GC Bot Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: #fff; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: #1e1e1e; padding: 20px; border-radius: 10px; }
+        h2 { text-align: center; color: #e1306c; }
+        input { width: 100%; padding: 10px; margin: 8px 0; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #0095f6; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #007bb5; }
+        .stop-btn { background: #e1306c; }
+        .stop-btn:hover { background: #c12b5b; }
+        .status { text-align: center; margin-bottom: 20px; font-weight: bold; }
+        .green { color: #4caf50; }
+        .red { color: #f44336; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📸 Insta GC Bot</h2>
+        
+        <div class="status">
+            Status: 
+            {% if running %}
+                <span class="green">🟢 RUNNING</span>
+            {% else %}
+                <span class="red">🔴 STOPPED</span>
+            {% endif %}
+        </div>
+
+        {% if running %}
+        <form action="/stop" method="post">
+            <button type="submit" class="stop-btn">STOP BOT</button>
+        </form>
+        {% else %}
+        <form action="/start" method="post">
+            <label>Session ID (From Firefox Cookies):</label>
+            <input type="text" name="session_id" required placeholder="sessionid=...">
+            
+            <label>Group Thread ID:</label>
+            <input type="text" name="group_id" required placeholder="e.g. 12345678901234">
+            
+            <label>Admins (Max 5, comma separated):</label>
+            <input type="text" name="admins" placeholder="@admin1, @admin2">
+            
+            <button type="submit">START BOT</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+</html>
